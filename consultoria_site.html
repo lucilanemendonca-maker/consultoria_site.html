@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultoria 360: Pessoas, Vendas e Satisfação do Cliente</title>
+    <!-- Carrega o Tailwind CSS para estilização moderna e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Define a fonte Inter como padrão para todo o corpo */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            color: #1a202c;
+        }
+        /* Estilos personalizados para o degradê do botão principal */
+        .btn-primary {
+            background-image: linear-gradient(to right, #007bff, #0056b3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+        }
+        .card {
+            transition: all 0.3s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        /* Estilo para a imagem de fundo na seção Hero */
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1542744095-25e4130009c9?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); 
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        /* Overlay escuro para melhorar a leitura do texto */
+        .hero-bg::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6); 
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1; 
+        }
+
+        /* Card 1: Gestão de Pessoas (Fundo e Overlay Azul) */
+        .card-human-connection {
+            background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); 
+            background-size: cover;
+            background-position: center;
+        }
+        .card-human-connection::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 123, 255, 0.75); 
+            z-index: 0;
+            border-radius: 0.75rem; 
+        }
+
+        /* NOVO - Card 2: Vendas Estratégicas (Fundo e Overlay Verde Escuro) */
+        .card-sales {
+            background-image: url('https://images.unsplash.com/photo-1556742502-ec7f61a7a0b8?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); /* Imagem de e-commerce/dados de venda */
+            background-size: cover;
+            background-position: center;
+        }
+        .card-sales::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(5, 150, 105, 0.75); /* Overlay verde-esmeralda semi-transparente */
+            z-index: 0;
+            border-radius: 0.75rem;
+        }
+        
+        /* NOVO - Card 3: Satisfação do Cliente (Fundo e Overlay Roxo) */
+        .card-cx {
+            background-image: url('https://images.unsplash.com/photo-1556156903-8833e8b4e803?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); /* Imagem de serviço ao cliente/feedback */
+            background-size: cover;
+            background-position: center;
+        }
+        .card-cx::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(139, 92, 246, 0.75); /* Overlay roxo semi-transparente */
+            z-index: 0;
+            border-radius: 0.75rem;
+        }
+
+        /* Wrapper para manter o conteúdo acima do overlay */
+        .card-content-wrapper {
+            position: relative;
+            z-index: 1; 
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Cabeçalho (Header) e Navegação -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo/Nome da Consultoria -->
+            <div class="text-2xl font-bold text-blue-600">Consultoria 360</div>
+            <!-- Botão de Ação -->
+            <button onclick="scrollToContact()" class="hidden md:block btn-primary text-white font-semibold py-2 px-6 rounded-lg hover:opacity-90">
+                Fale Conosco
+            </button>
+        </nav>
+    </header>
+
+    <!-- Seção de Destaque (Hero) com Imagem de Fundo -->
+    <section class="hero-bg py-16 md:py-24 text-white">
+        <div class="hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
+                Potencialize Pessoas. Multiplique Vendas.
+            </h1>
+            <p class="text-xl mb-8 max-w-3xl mx-auto text-blue-100">
+                Transformamos sua gestão de talentos, otimizamos processos de vendas e garantimos a fidelidade do cliente para um crescimento sustentável.
+            </p>
+            <button onclick="scrollToContact()" class="btn-primary text-white text-lg font-bold py-3 px-8 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300">
+                Solicitar Diagnóstico Gratuito
+            </button>
+        </div>
+    </section>
+
+    <!-- Seção de Serviços (Cards) -->
+    <section id="servicos" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Nossos 3 Pilares de Sucesso</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <!-- Cartão 1: Gestão de Pessoas (Com Fundo Temático) -->
+                <div class="card card-human-connection p-6 rounded-xl shadow-md border-t-4 border-blue-300 text-white">
+                    <div class="card-content-wrapper">
+                        <div class="text-4xl text-blue-100 mb-4">👤</div>
+                        <h3 class="text-xl font-semibold mb-3">Gestão de Pessoas e Liderança</h3>
+                        <p class="text-blue-100">
+                            Desenvolvimento de líderes, programas de engajamento e cultura organizacional forte. Transforme seus colaboradores em seu maior ativo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Cartão 2: Vendas Estratégicas (Com Fundo Temático) -->
+                <div class="card card-sales p-6 rounded-xl shadow-md border-t-4 border-green-300 text-white">
+                    <div class="card-content-wrapper">
+                        <div class="text-4xl text-green-100 mb-4">💰</div>
+                        <h3 class="text-xl font-semibold mb-3">Otimização de Processos de Vendas</h3>
+                        <p class="text-green-100">
+                            Estruturação de funis de vendas eficientes, treinamento de equipes e uso de tecnologia para maximizar a conversão de leads.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Cartão 3: Satisfação do Cliente (CX) (Com Fundo Temático) -->
+                <div class="card card-cx p-6 rounded-xl shadow-md border-t-4 border-purple-300 text-white">
+                    <div class="card-content-wrapper">
+                        <div class="text-4xl text-purple-100 mb-4">⭐</div>
+                        <h3 class="text-xl font-semibold mb-3">Customer eXperience (CX) e Lealdade</h3>
+                        <p class="text-purple-100">
+                            Mapeamento da jornada do cliente, implementação de métricas (NPS) e criação de experiências que transformam clientes em defensores da marca.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Chamada para Ação/Contato -->
+    <section id="contato" class="py-16 md:py-20 bg-blue-600">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-white mb-4">Pronto para a Transformação?</h2>
+            <p class="text-xl text-blue-200 text-center mb-10">
+                Preencha o formulário abaixo e agende uma conversa sem compromisso.
+            </p>
+
+            <!-- Formulário de Contato -->
+            <div class="bg-white p-8 rounded-xl shadow-2xl">
+                <form id="contactForm">
+                    <div class="space-y-6">
+                        <div>
+                            <label for="nome" class="block text-sm font-medium text-gray-700">Seu Nome</label>
+                            <input type="text" id="nome" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Seu E-mail</label>
+                            <input type="email" id="email" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="mensagem" class="block text-sm font-medium text-gray-700">Sua Mensagem / Interesse</label>
+                            <textarea id="mensagem" rows="4" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full btn-primary text-white text-lg font-bold py-3 rounded-xl hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                            Enviar Solicitação
+                        </button>
+                    </div>
+                </form>
+
+                <!-- NOVO: Escolha de Método de Contato (aparece após o envio do formulário) -->
+                <div id="contactMethodChooser" class="mt-6 p-6 text-center bg-white rounded-xl shadow-2xl hidden">
+                    <p class="text-xl font-bold mb-4 text-blue-600">Sua mensagem está pronta!</p>
+                    <p class="text-gray-600 mb-6">Escolha o canal de sua preferência para enviá-la agora:</p>
+                    
+                    <div class="flex flex-col space-y-4">
+                        <a id="emailLink" href="#" target="_blank" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-xl transition duration-300 flex items-center justify-center shadow-lg">
+                            <!-- Ícone de E-mail (SVG) -->
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.8 5.2a2 2 0 002.4 0L21 8m-1 10H4a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v10a2 2 0 01-2 2z"></path></svg>
+                            Enviar por E-mail
+                        </a>
+
+                        <a id="whatsappLink" href="#" target="_blank" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-xl transition duration-300 flex items-center justify-center shadow-lg">
+                            <!-- Ícone de WhatsApp (SVG) -->
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12c0 3.31 1.69 6.27 4.29 8.08L4 22l1.92-5.76C4.16 14.87 3 13.5 3 12c0-4.97 4.03-9 9-9s9 4.03 9 9c0 4.97-4.03 9-9 9c-1.35 0-2.61-.31-3.75-.85L5.7 22l1.5-4.5c-2.3-1.74-3.7-4.48-3.7-7.5 0-4.97 4.03-9 9-9s9 4.03 9 9c0 4.97-4.03 9-9 9c-1.35 0-2.61-.31-3.75-.85L5.7 22l1.5-4.5c-2.3-1.74-3.7-4.48-3.7-7.5zm-3.5 6.5l.75-2.25c-1.2-1.75-1.95-3.8-1.95-6.25 0-4.14 3.36-7.5 7.5-7.5s7.5 3.36 7.5 7.5c0 4.14-3.36 7.5-7.5 7.5c-2.45 0-4.5-.75-6.25-1.95l-2.25.75zM12 7c-2.48 0-4.5 2.02-4.5 4.5s2.02 4.5 4.5 4.5 4.5-2.02 4.5-4.5-2.02-4.5-4.5-4.5zm-1 7H9v-2h2v2zm1-3H9V9h3v2z"></path></svg>
+                            Enviar por WhatsApp
+                        </a>
+
+                        <button onclick="resetFormState()" class="text-sm text-gray-500 hover:text-gray-800 transition duration-300">
+                            Preencher novo formulário
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé (Footer) -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>&copy; 2024 Consultoria 360. Todos os direitos reservados.</p>
+            <p class="mt-2 text-gray-400">Desenvolvido por Lucilane Mendonça</p> 
+            <p class="mt-1 text-gray-400">Pessoas | Vendas | Satisfação do Cliente</p>
+        </div>
+    </footer>
+
+    <script>
+        // Substitua pelo seu e-mail e número de telefone (com código do país/área)
+        const MY_EMAIL = "seu.email@exemplo.com"; 
+        const MY_WHATSAPP = "5511999998888"; // Exemplo: 55 (código país) 11 (DDD) 999998888 (número)
+
+        let contactData = {
+            nome: '',
+            email: '',
+            mensagem: ''
+        };
+
+        // Função para simular o envio do formulário e preparar os links
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            
+            // 1. Coleta os dados
+            contactData.nome = document.getElementById('nome').value;
+            contactData.email = document.getElementById('email').value;
+            contactData.mensagem = document.getElementById('mensagem').value;
+
+            // 2. Prepara o texto da mensagem
+            const subject = `Novo Contato do Site - ${contactData.nome}`;
+            const body = `Olá, meu nome é ${contactData.nome} e meu e-mail é ${contactData.email}.%0A%0AMinha mensagem é a seguinte:%0A"${contactData.mensagem}"%0A%0AGostaria de agendar um diagnóstico gratuito.`;
+            // Usando %0A para quebra de linha em URLs (funciona bem para mailto e WhatsApp)
+
+            // 3. Define os links de e-mail e WhatsApp
+            const emailHref = `mailto:${MY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${body}`;
+            const whatsappHref = `https://wa.me/${MY_WHATSAPP}?text=${body}`;
+
+            // 4. Atualiza os links no div de escolha
+            document.getElementById('emailLink').href = emailHref;
+            document.getElementById('whatsappLink').href = whatsappHref;
+
+            // 5. Oculta o formulário e mostra a escolha de método
+            document.getElementById('contactForm').classList.add('hidden');
+            document.getElementById('contactMethodChooser').classList.remove('hidden');
+
+            // 6. Rolagem para ver a mensagem (garante que o usuário veja as opções)
+            document.getElementById('contactMethodChooser').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Função para rolagem suave até a seção de contato
+        function scrollToContact() {
+            document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Função para resetar o estado do formulário e permitir um novo envio
+        function resetFormState() {
+            // CORREÇÃO: Usar o ID correto do formulário ('contactForm') para o reset e para reaparecer.
+            document.getElementById('contactForm').reset();
+            document.getElementById('contactForm').classList.remove('hidden');
+            // Oculta a escolha de método de contato
+            document.getElementById('contactMethodChooser').classList.add('hidden');
+            document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
